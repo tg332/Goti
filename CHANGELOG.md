@@ -5,6 +5,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Corrigido
+
+- Firmware: a `struct Expressao` foi movida para o topo do sketch, o que corrige o erro de compilação causado pelos protótipos automáticos da Arduino.
+
 ## [1.0.0] - 2026-12-15
 
 ### Adicionado
