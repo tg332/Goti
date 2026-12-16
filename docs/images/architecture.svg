@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">Arquitetura do Goti</title>
+  <desc id="d">O app Android ou o script do Windows enviam musica, barras de onda e emocao por BLE para a ESP32-C3, que desenha tudo no display OLED.</desc>
+  <style>
+    .box { fill: #ffffff; stroke: #30363d; stroke-width: 1.5; }
+    .hl  { fill: #eef6ff; stroke: #0969da; stroke-width: 1.5; }
+    .t   { font: 600 15px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .s   { font: 12.5px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #59636e; }
+    .l   { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0969da; }
+    .a   { stroke: #0969da; stroke-width: 2; fill: none; marker-end: url(#h); }
+    .a2  { stroke: #8c959f; stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#h2); }
+  </style>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0969da"/></marker>
+    <marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker>
+  </defs>
+  <rect width="880" height="400" fill="#ffffff"/>
+
+  <!-- Android -->
+  <rect class="hl" x="30" y="30" width="270" height="200" rx="12"/>
+  <text class="t" x="50" y="60">App Goti (Android)</text>
+  <text class="s" x="50" y="88">MediaService: musica, artista, progresso</text>
+  <text class="s" x="50" y="110">EspectroAudio: 25 barras de onda</text>
+  <text class="s" x="50" y="132">CerebroPet: rede neural pulsada (humor)</text>
+  <text class="s" x="50" y="154">IaLocal / Consciencia: Gemma on-device</text>
+  <text class="s" x="50" y="176">BleClient: fila de escrita e reconexao</text>
+  <text class="s" x="50" y="204">100% local, sem internet</text>
+
+  <!-- PC -->
+  <rect class="box" x="30" y="270" width="270" height="100" rx="12"/>
+  <text class="t" x="50" y="300">Script do Windows (opcional)</text>
+  <text class="s" x="50" y="324">Midia do sistema + captura WASAPI loopback</text>
+  <text class="s" x="50" y="346">Musica e barras (sem IA nem cerebro)</text>
+
+  <!-- ESP32 -->
+  <rect class="hl" x="390" y="130" width="200" height="140" rx="12"/>
+  <text class="t" x="410" y="160">ESP32-C3 Super Mini</text>
+  <text class="s" x="410" y="186">Servidor BLE (GATT)</text>
+  <text class="s" x="410" y="208">Tela de musica</text>
+  <text class="s" x="410" y="230">Olhos animados (10 emocoes)</text>
+  <text class="s" x="410" y="252">Resposta da IA com scroll</text>
+
+  <!-- OLED -->
+  <rect class="box" x="680" y="150" width="170" height="100" rx="12"/>
+  <text class="t" x="700" y="184">OLED SSD1306</text>
+  <text class="s" x="700" y="208">128 x 64, I2C</text>
+  <text class="s" x="700" y="228">Adafruit GFX</text>
+
+  <path class="a"  d="M300 130 C340 130 350 170 390 170"/>
+  <path class="a2" d="M300 320 C350 320 350 240 390 240"/>
+  <path class="a"  d="M590 200 L680 200"/>
+  <text class="l" x="318" y="118">BLE</text>
+  <text class="l" x="318" y="338">BLE</text>
+  <text class="l" x="620" y="190">I2C</text>
+  <text class="s" x="390" y="300">Uma conexao BLE por vez</text>
+</svg>
