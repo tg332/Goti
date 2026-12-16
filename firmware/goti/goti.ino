@@ -50,6 +50,19 @@ char iaTexto[IA_MAX_TEXTO] = "";
 size_t iaTamanho = 0;
 unsigned long iaInicio = 0;  // millis() do inicio da fase atual
 
+// Declarado aqui, antes de qualquer funcao, porque a Arduino IDE gera os prototipos das funcoes
+// automaticamente e eles precisam conhecer este tipo.
+// Expressao dos olhos. Os olhos mostram emocoes mudando de tamanho, de lugar e com as palpebras.
+struct Expressao {
+  float olharX, olharY;  // para onde os olhos olham (pixels)
+  float escala;          // tamanho dos dois olhos (1.0 = normal)
+  float esc[2];          // ajuste de tamanho de cada olho (0 = esquerdo, 1 = direito)
+  float tampa[2];        // quanto da parte de cima esta coberta pela palpebra (0..1)
+  float incl[2];         // inclinacao da palpebra: positivo = bravo, negativo = triste
+  float feliz[2];        // 0..1: o olho vira um arco, como um sorriso
+  float tremor;          // tremedeira em pixels
+};
+
 // ---------- BLE ----------
 class CallbacksServidor : public BLEServerCallbacks {
   void onConnect(BLEServer *servidor) {
@@ -316,17 +329,6 @@ bool temMusica() {
 }
 
 // ---------- Tela de espera: rosto com dois olhos redondos ----------
-// Expressao dos olhos. Os olhos mostram emocoes mudando de tamanho, de lugar e com as palpebras.
-struct Expressao {
-  float olharX, olharY;  // para onde os olhos olham (pixels)
-  float escala;          // tamanho dos dois olhos (1.0 = normal)
-  float esc[2];          // ajuste de tamanho de cada olho (0 = esquerdo, 1 = direito)
-  float tampa[2];        // quanto da parte de cima esta coberta pela palpebra (0..1)
-  float incl[2];         // inclinacao da palpebra: positivo = bravo, negativo = triste
-  float feliz[2];        // 0..1: o olho vira um arco, como um sorriso
-  float tremor;          // tremedeira em pixels
-};
-
 Expressao expressaoNeutra() {
   Expressao e;
   e.olharX = 0;
