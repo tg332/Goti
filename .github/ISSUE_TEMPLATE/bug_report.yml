@@ -1,0 +1,52 @@
+name: Relatar um bug
+description: Algo não funciona como deveria
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: componente
+    attributes:
+      label: Parte afetada
+      options:
+        - Firmware (ESP32-C3)
+        - App Android
+        - Script do PC (Windows)
+        - Documentação
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema e o que você esperava.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: celular
+    attributes:
+      label: Celular e versão do Android
+      placeholder: "Ex.: Pixel 8, Android 15"
+  - type: input
+    id: placa
+    attributes:
+      label: Placa e versão do pacote esp32
+      placeholder: "Ex.: ESP32-C3 Super Mini, esp32 3.x.x"
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Goti
+      placeholder: "Ex.: 1.0.0"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Saída serial da Arduino IDE, Logcat ou terminal do script.
+      render: text
