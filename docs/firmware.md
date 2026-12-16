@@ -7,7 +7,7 @@ O sketch fica em [`firmware/goti/goti.ino`](../firmware/goti/goti.ino).
 - Arduino IDE 2.x
 - Pacote de placas **esp32 by Espressif Systems**, versão **3.x** (Gerenciador de Placas). O CI compila com a 3.2.0. Na 4.0.0 o `BLEDevice.h` não está no pacote e o sketch não compila.
 - Bibliotecas **Adafruit GFX Library** e **Adafruit SSD1306** (Gerenciador de Bibliotecas). A Adafruit BusIO vem como dependência.
-- O suporte a Bluetooth BLE já vem no pacote da ESP32.
+- No pacote 3.x, o suporte a Bluetooth BLE já vem junto.
 
 ## Gravando
 
