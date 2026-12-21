@@ -51,7 +51,6 @@ class MainActivity : Activity() {
     private lateinit var chipBluetooth: TextView
     private lateinit var chipEsp: TextView
     private lateinit var chipAudio: TextView
-    private lateinit var segmentos: Array<Button>
     private lateinit var statusIa: TextView
     private lateinit var campoPergunta: EditText
     private lateinit var caixaResposta: LinearLayout
@@ -121,33 +120,18 @@ class MainActivity : Activity() {
         raiz.addView(conexao, params(0, 12))
 
         // ---------- Cartao: humor dos olhos ----------
-        val humor = cartao("Humor dos olhos", "Quem decide a emocao do robozinho.")
-        val nomesModos = arrayOf("Rede neural", "IA local", "Desligado")
-        val faixa = LinearLayout(this)
-        faixa.orientation = LinearLayout.HORIZONTAL
-        segmentos = Array(3) { i ->
-            val b = botao(nomesModos[i], NEUTRO, TEXTO2)
-            b.textSize = 13f
-            b.setOnClickListener {
-                MediaService.instancia?.definirModo(MediaService.ModoHumor.values()[i])
-            }
-            val p = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            p.marginStart = if (i == 0) 0 else dp(6)
-            faixa.addView(b, p)
-            b
-        }
-        humor.addView(faixa, params(0, 12))
+        val humor = cartao("Humor dos olhos", "A rede neural decide a emocao do robozinho.")
 
         val carinhos = LinearLayout(this)
         carinhos.orientation = LinearLayout.HORIZONTAL
-        val botaoCarinho = botao("Fazer carinho", ROSA)
-        botaoCarinho.setOnClickListener { MediaService.instancia?.carinho() }
+        val botaoCookie = botao("Dar um cookie", ROSA)
+        botaoCookie.setOnClickListener { MediaService.instancia?.darCookie() }
         val botaoCutucar = botao("Cutucar", NEUTRO)
         botaoCutucar.setOnClickListener { MediaService.instancia?.cutucar() }
-        val pCarinho = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        val pCookie = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         val pCutucar = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         pCutucar.marginStart = dp(8)
-        carinhos.addView(botaoCarinho, pCarinho)
+        carinhos.addView(botaoCookie, pCookie)
         carinhos.addView(botaoCutucar, pCutucar)
         humor.addView(carinhos)
         raiz.addView(humor, params(0, 12))
@@ -264,16 +248,11 @@ class MainActivity : Activity() {
         mostrarResposta("Pensando...")
         val servico = MediaService.instancia
         servico?.avisarIaPensando()
-        servico?.consciencia?.registrar("alguem me perguntou: " + pergunta.take(80), true)
         servico?.perguntou()
 
-        IaLocal.obter(this).perguntar(pergunta) { deuCerto, texto ->
+        IaLocal.obter(this).perguntar(pergunta) { _, texto ->
             runOnUiThread { mostrarResposta(texto) }
             MediaService.instancia?.enviarRespostaIa(texto)
-            if (deuCerto) {
-                MediaService.instancia?.consciencia?.registrar("eu respondi: " + texto.take(80))
-                MediaService.instancia?.consciencia?.decidirAgora()
-            }
         }
     }
 
@@ -335,12 +314,6 @@ class MainActivity : Activity() {
         olhos.emocao = codigo
         legendaEmocao.text = CerebroPet.NOMES_EMOCOES[codigo].replaceFirstChar { it.uppercase() }
         textoHumor.text = servico?.statusHumor() ?: "Servico inativo: libere o acesso as notificacoes"
-
-        val modoAtual = servico?.modo?.ordinal ?: -1
-        for (i in segmentos.indices) {
-            if (i == modoAtual) pintarBotao(segmentos[i], DESTAQUE, Color.WHITE)
-            else pintarBotao(segmentos[i], NEUTRO, TEXTO2)
-        }
 
         val ia = IaLocal.obter(this)
         statusIa.text = (if (ia.temModelo()) "Modelo instalado. " else "Nenhum modelo instalado. ") + ia.status

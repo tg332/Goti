@@ -21,18 +21,12 @@ class IaLocal private constructor(private val ctx: Context) {
     private var engine: Engine? = null
     private val emUso = AtomicInteger(0)
 
-    // true enquanto uma pergunta ou uma decisao de humor esta na fila ou rodando
+    // true enquanto uma pergunta esta na fila ou rodando
     val ocupada: Boolean
         get() = emUso.get() > 0
 
     companion object {
         private const val NOME_MODELO = "modelo.litertlm"
-        private const val INSTRUCAO_HUMOR =
-            "Voce e a consciencia de um pequeno robo que tem apenas dois olhos redondos. " +
-                "Seu humor muda conforme o que acontece ao redor. Escolha a emocao que os olhos devem " +
-                "mostrar agora. Responda SOMENTE com uma destas palavras, sem mais nada: neutro, feliz, " +
-                "triste, bravo, surpreso, sonolento, curioso, brincalhao, tonto, apaixonado."
-
         private const val INSTRUCAO =
             "Voce responde em um mini display de 128x64 pixels. Responda sempre em portugues do Brasil, " +
                 "em no maximo duas frases curtas (ate 200 caracteres), sem emojis, sem listas " +
@@ -106,26 +100,6 @@ class IaLocal private constructor(private val ctx: Context) {
             } finally {
                 emUso.decrementAndGet()
             }
-        }
-    }
-
-    // Pede para a IA escolher uma emocao (usado pela consciencia). Devolve a resposta crua ou null.
-    fun decidirEmocao(contexto: String, aoTerminar: (String?) -> Unit) {
-        emUso.incrementAndGet()
-        executor.execute {
-            var resposta: String? = null
-            try {
-                val motor = garantirMotor()
-                val config = ConversationConfig(systemInstruction = Contents.of(INSTRUCAO_HUMOR))
-                resposta = motor.createConversation(config).use { conversa ->
-                    conversa.sendMessage(contexto).toString()
-                }
-            } catch (e: Throwable) {
-                resposta = null
-            } finally {
-                emUso.decrementAndGet()
-            }
-            aoTerminar(resposta)
         }
     }
 

@@ -25,15 +25,8 @@ class MediaService : NotificationListenerService() {
     private var gerente: MediaSessionManager? = null
     private var controles: List<MediaController> = emptyList()
     private var espectro: EspectroAudio? = null
-    var consciencia: Consciencia? = null
-        private set
     private var cerebro: CerebroControle? = null
-    private val prefs by lazy { getSharedPreferences("cerebro", Context.MODE_PRIVATE) }
 
-    enum class ModoHumor { REDE, IA, DESLIGADO }
-
-    var modo = ModoHumor.REDE
-        private set
     private var ultimoTocando = false
     private var ultimaMusica = ""
     private var tocandoAgora = false
@@ -75,10 +68,9 @@ class MediaService : NotificationListenerService() {
             val media = soma / (12 * 249f)
             cerebro?.energia(((media - 0.1f) / 0.5f).coerceIn(0f, 1f))
         }
-        consciencia = Consciencia(this) { codigo -> ble?.enviarEmocao(codigo) }
-        consciencia?.iniciar()
-        modo = ModoHumor.values()[prefs.getInt("modo", 0).coerceIn(0, 2)]
-        aplicarModo()
+        // Quem decide a emocao dos olhos e sempre a rede neural
+        cerebro?.ativo = true
+        cerebro?.reenviar()
 
         gerente = getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager
         val componente = ComponentName(this, MediaService::class.java)
@@ -108,8 +100,6 @@ class MediaService : NotificationListenerService() {
         }
         cerebro?.parar()
         cerebro = null
-        consciencia?.parar()
-        consciencia = null
         espectro?.liberar()
         espectro = null
         ble?.parar()
@@ -121,58 +111,18 @@ class MediaService : NotificationListenerService() {
         ble?.iniciar()
     }
 
-    // ---------- Humor dos olhos: rede neural, IA local ou desligado ----------
-    fun alternarModo() {
-        modo = when (modo) {
-            ModoHumor.REDE -> ModoHumor.IA
-            ModoHumor.IA -> ModoHumor.DESLIGADO
-            ModoHumor.DESLIGADO -> ModoHumor.REDE
-        }
-        prefs.edit().putInt("modo", modo.ordinal).apply()
-        aplicarModo()
-    }
-
-    private fun aplicarModo() {
-        consciencia?.ativa = (modo == ModoHumor.IA)
-        cerebro?.ativo = (modo == ModoHumor.REDE)
-        when (modo) {
-            ModoHumor.REDE -> cerebro?.reenviar()
-            ModoHumor.IA -> consciencia?.decidirAgora()
-            ModoHumor.DESLIGADO -> ble?.enviarEmocao(-1)
-        }
-    }
-
-    fun definirModo(novo: ModoHumor) {
-        if (novo == modo) return
-        modo = novo
-        prefs.edit().putInt("modo", modo.ordinal).apply()
-        aplicarModo()
-    }
-
+    // ---------- Humor dos olhos: decidido pela rede neural (CerebroPet) ----------
     // Emocao que os olhos devem estar mostrando agora (0..9), para a previa no app
-    fun emocaoAtual(): Int = when (modo) {
-        ModoHumor.REDE -> cerebro?.emocao ?: 0
-        ModoHumor.IA -> Consciencia.EMOCOES.indexOf(consciencia?.humor ?: "neutro").coerceAtLeast(0)
-        ModoHumor.DESLIGADO -> 0
-    }
+    fun emocaoAtual(): Int = cerebro?.emocao ?: 0
 
-    fun textoModo(): String = when (modo) {
-        ModoHumor.REDE -> "REDE NEURAL"
-        ModoHumor.IA -> "IA LOCAL"
-        ModoHumor.DESLIGADO -> "DESLIGADO"
-    }
-
-    fun statusHumor(): String = when (modo) {
-        ModoHumor.REDE -> cerebro?.resumo ?: "Cerebro: parado"
-        ModoHumor.IA -> "Consciencia (IA): " + (consciencia?.status ?: "inativa")
-        ModoHumor.DESLIGADO -> "Humor desligado: os olhos trocam sozinhos"
-    }
+    fun statusHumor(): String = cerebro?.resumo ?: "Cerebro: parado"
 
     fun cutucar() {
         cerebro?.cutucar()
     }
 
-    fun carinho() {
+    // Dar um cookie funciona como recompensa: o cerebro aprende a gostar do que estava acontecendo
+    fun darCookie() {
         cerebro?.carinho()
     }
 
@@ -224,14 +174,10 @@ class MediaService : NotificationListenerService() {
         if (duracao > 0 && posicao > duracao) posicao = duracao
         if (posicao < 0) posicao = 0
 
-        // A consciencia fica sabendo quando a musica comeca, muda ou para
+        // O cerebro fica sabendo quando a musica comeca, muda ou para
         val musica = if (titulo.isEmpty()) "" else (titulo + (if (artista.isEmpty()) "" else " de $artista"))
         if (tocando != null && (!ultimoTocando || musica != ultimaMusica)) {
             cerebro?.novidade()
-            consciencia?.registrar("comecou a tocar a musica " + (if (musica.isEmpty()) "desconhecida" else musica))
-        } else if (tocando == null && ultimoTocando) {
-            consciencia?.registrar("a musica parou")
-            consciencia?.decidirAgora()
         }
         ultimoTocando = tocando != null
         cerebro?.musica(tocando != null)

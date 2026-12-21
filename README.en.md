@@ -14,7 +14,7 @@
 
 </div>
 
-Goti connects an **ESP32-C3 Super Mini** to an **SSD1306 OLED** and shows the song that is currently playing (title, artist, progress bar and sound bars that follow the audio). When nothing is playing, the screen turns into a face with two round eyes that express emotions. The Android app picks the mood using its own **spiking neural network** or an **on-device LLM** (Gemma), and can also answer questions that scroll across the OLED.
+Goti connects an **ESP32-C3 Super Mini** to an **SSD1306 OLED** and shows the song that is currently playing (title, artist, progress bar and sound bars that follow the audio). When nothing is playing, the screen turns into a face with two round eyes that express emotions. In the Android app, its own **spiking neural network** decides the mood, and an **on-device LLM** (Gemma) answers questions that scroll across the OLED.
 
 Everything runs locally: no cloud, no account, no internet.
 
@@ -24,10 +24,7 @@ Everything runs locally: no cloud, no account, no internet.
 
 - **Music screen:** scrolling title, artist, progress bar with a knob, play/pause icon and 25 audio bars driven by the real audio that stop when playback pauses.
 - **Expressive eyes:** 10 emotions (neutral, happy, sad, angry, surprised, sleepy, curious, playful, dizzy, in love) shown when no player is active.
-- **Three mood modes**, selected in the app:
-  - **Neural network** (default): `CerebroPet` reacts to music, sound energy, novelty, time of day, low battery, pokes, petting and questions, and has boredom, loneliness, tiredness and frustration. It learns from petting and keeps its state on the phone.
-  - **Local AI:** Gemma picks the mood every 30 s.
-  - **Off:** the ESP32 changes emotions on its own.
+- **Mood from the neural network:** `CerebroPet` reacts to music, sound energy, novelty, time of day, low battery, pokes, cookies and questions, and has boredom, loneliness, tiredness and frustration. **Giving a cookie** works as a reward: it learns to like what was happening. Its state is kept on the phone.
 - **Ask the AI:** type in the app, the answer is generated on the phone and shown on the OLED.
 - **Kotlin Android app:** media reading through a Notification Listener, audio spectrum, automatic BLE reconnection and an animated eye preview on the phone screen.
 - **Windows script (optional):** sends the PC's media info and audio bars (WASAPI capture) over the same BLE protocol.
@@ -63,7 +60,7 @@ If GPIO 5 and 6 worked on your build instead, change `SDA_PIN` and `SCL_PIN` in 
 2. **Flash the firmware** with the Arduino IDE: [docs/firmware.md](docs/firmware.md).
 3. **Install the app:** download `Goti.apk` from the [Releases](https://github.com/tg332/Goti/releases) page or build it following [docs/android.md](docs/android.md).
 4. **First run:** grant notification access to Goti, accept the Bluetooth and audio permissions and tap *Procurar a ESP32 agora* (search for the ESP32). When the status reads *Conectado*, play a song.
-5. **Local AI (optional):** download `gemma3-1b-it-int4.litertlm` and pick it in the app. See [docs/android.md](docs/android.md#ia-local).
+5. **Local AI for questions (optional):** download `gemma3-1b-it-int4.litertlm` and pick it in the app. See [docs/android.md](docs/android.md#ia-local).
 
 To use a Windows PC instead of the phone, follow [docs/pc-script.md](docs/pc-script.md).
 

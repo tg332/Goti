@@ -26,7 +26,7 @@ Espere o Gradle sincronizar.
 - `android/app/src/main/AndroidManifest.xml` substitui o `AndroidManifest.xml` do projeto.
 - Os arquivos `.kt` de `android/app/src/main/java/com/example/musicable/` vão para a pasta de mesmo nome no projeto. O `MainActivity.kt` substitui o que o assistente criou.
 
-Arquivos Kotlin: `MainActivity`, `MediaService`, `BleClient`, `EspectroAudio`, `IaLocal`, `Consciencia`, `CerebroPet`, `CerebroControle` e `OlhosView`.
+Arquivos Kotlin: `MainActivity`, `MediaService`, `BleClient`, `EspectroAudio`, `IaLocal`, `CerebroPet`, `CerebroControle` e `OlhosView`.
 
 ### 3. Dependência da IA local e versão do Kotlin
 
@@ -88,15 +88,11 @@ A primeira resposta demora mais, porque o modelo precisa carregar. Deixe o app a
 
 ## Humor dos olhos
 
-No cartão **Humor dos olhos**, toque em um dos modos:
+Quem decide a emoção dos olhos é sempre a rede neural (`CerebroPet`), sem precisar de modelo de IA. A IA local serve apenas para responder perguntas.
 
-| Modo | Como decide a emoção |
-| --- | --- |
-| **Rede neural** (padrão) | O `CerebroPet` decide o tempo todo. Não precisa de modelo de IA |
-| **IA local** | O Gemma escolhe a cada 30 s e depois de cada pergunta. Gasta mais bateria. Dá para aumentar `INTERVALO_MS` em `Consciencia.kt` |
-| **Desligado** | A ESP32 volta a trocar de emoção sozinha |
+Música animada leva a brincalhão, música calma a apaixonado, noite ou bateria baixa a sonolento, várias cutucadas a bravo, cookie a apaixonado ou feliz, e muito tempo sozinho a curioso e depois triste.
 
-Na rede neural, música animada leva a brincalhão, música calma a apaixonado, noite ou bateria baixa a sonolento, várias cutucadas a bravo, carinho a apaixonado ou feliz, e muito tempo sozinho a curioso e depois triste. Os botões **Fazer carinho** e **Cutucar** estimulam o cérebro. O carinho funciona como recompensa: ele aprende a gostar do que estava acontecendo, por exemplo a música tocando. O que ele aprendeu fica salvo no celular.
+No cartão **Humor dos olhos**, os botões **Dar um cookie** e **Cutucar** estimulam o cérebro. O cookie funciona como recompensa: ele aprende a gostar do que estava acontecendo, por exemplo a música tocando. O que ele aprendeu fica salvo no celular.
 
 No topo do app, uma prévia animada mostra a mesma emoção que está na ESP32. Sem o app conectado, os olhos trocam sozinhos.
 

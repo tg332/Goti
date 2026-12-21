@@ -20,10 +20,9 @@ Todos os arquivos usam o pacote `com.example.musicable`.
 | `MediaService.kt` | `NotificationListenerService` que lê a mídia tocando e envia por BLE |
 | `BleClient.kt` | Cliente BLE: escaneamento, conexão, fila de escrita e reconexão automática |
 | `EspectroAudio.kt` | Calcula 25 barras de onda com a classe `Visualizer` do Android |
-| `IaLocal.kt` | Carrega e executa o modelo `.litertlm` no celular |
-| `Consciencia.kt` | Pede à IA local que escolha o humor a cada 30 s |
+| `IaLocal.kt` | Carrega e executa o modelo `.litertlm` no celular, para responder perguntas |
 | `CerebroPet.kt` | Rede neural pulsada (neurônios LIF), em Kotlin puro, sem dependências do Android |
-| `CerebroControle.kt` | Liga o `CerebroPet` ao celular: hora, bateria e eventos (música, carinho, cutucada) |
+| `CerebroControle.kt` | Liga o `CerebroPet` ao celular: hora, bateria e eventos (música, cookie, cutucada) |
 | `OlhosView.kt` | Prévia animada dos olhos na tela do celular |
 
 ### O cérebro (`CerebroPet`)
@@ -34,7 +33,7 @@ Rede com três camadas:
 2. **Interneurônios:** 8 populações de 20 neurônios (alerta, curioso, alegre, calmo, sonolento, irritado, triste, brincalhão).
 3. **Motores:** 10 populações de 14 neurônios, uma para cada emoção dos olhos.
 
-Inclui habituação dos sentidos, homeostase (tédio, carência, cansaço, frustração) e aprendizado por recompensa: carinho reforça o que estava acontecendo antes, e cutucadas demais enfraquecem.
+Inclui habituação dos sentidos, homeostase (tédio, carência, cansaço, frustração) e aprendizado por recompensa: o cookie reforça o que estava acontecendo antes, e cutucadas demais enfraquecem.
 
 ## Script do PC
 

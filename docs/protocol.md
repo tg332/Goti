@@ -37,7 +37,7 @@ Primeiro byte de cada mensagem:
 | `A` + texto | Continuação da resposta |
 | `E` | Fim da resposta |
 | `M` + dígito (`0` a `9`) | Define a emoção dos olhos |
-| `MX` | Modo sozinho: a ESP32 volta a trocar de emoção por conta própria |
+| `MX` | Modo sozinho: a ESP32 volta a trocar de emoção por conta própria. O app Goti não envia mais esta mensagem, mas o firmware continua aceitando |
 
 ### Emoções
 

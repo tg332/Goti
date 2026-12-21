@@ -14,7 +14,7 @@
 
 </div>
 
-O Goti liga uma **ESP32-C3 Super Mini** a um **display OLED SSD1306** e mostra a música que está tocando (nome, artista, barra de progresso e ondas que seguem o som). Quando não há música, a tela vira um rosto com dois olhos redondos que expressam emoções. O app Android decide o humor com uma **rede neural pulsada** própria ou com uma **IA local** (Gemma, rodando no próprio celular), e também responde perguntas que aparecem com rolagem no OLED.
+O Goti liga uma **ESP32-C3 Super Mini** a um **display OLED SSD1306** e mostra a música que está tocando (nome, artista, barra de progresso e ondas que seguem o som). Quando não há música, a tela vira um rosto com dois olhos redondos que expressam emoções. No app Android, uma **rede neural pulsada** própria decide o humor, e uma **IA local** (Gemma, rodando no próprio celular) responde perguntas que aparecem com rolagem no OLED.
 
 Tudo roda localmente: sem nuvem, sem conta e sem internet.
 
@@ -24,10 +24,7 @@ Tudo roda localmente: sem nuvem, sem conta e sem internet.
 
 - **Tela de música:** título com rolagem, artista, barra de progresso com bolinha, ícone de play/pause e 25 barras de onda que seguem o áudio real e param quando a música pausa.
 - **Olhos expressivos:** 10 emoções (neutro, feliz, triste, bravo, surpreso, sonolento, curioso, brincalhão, tonto e apaixonado), exibidas quando não há player ativo.
-- **Humor em três modos**, escolhidos no app:
-  - **Rede neural** (padrão): o `CerebroPet` reage à música, à energia do som, à novidade, ao horário, à bateria baixa, a cutucadas, a carinhos e a perguntas, e tem tédio, carência, cansaço e frustração. Aprende com carinho e guarda o estado no celular.
-  - **IA local:** o Gemma decide o humor a cada 30 s.
-  - **Desligado:** a ESP32 troca de emoção sozinha.
+- **Humor pela rede neural:** o `CerebroPet` reage à música, à energia do som, à novidade, ao horário, à bateria baixa, a cutucadas, a cookies e a perguntas, e tem tédio, carência, cansaço e frustração. **Dar um cookie** funciona como recompensa: ele aprende a gostar do que estava acontecendo. O estado fica salvo no celular.
 - **Perguntas para a IA:** digite no app, a resposta é gerada no celular e aparece no OLED.
 - **App Android em Kotlin:** leitura da mídia por Notification Listener, espectro de áudio, reconexão BLE automática e prévia animada dos olhos na tela do celular.
 - **Script para Windows (opcional):** envia a mídia do PC e as barras de onda (captura WASAPI) pelo mesmo protocolo BLE.
@@ -63,7 +60,7 @@ Se na sua montagem funcionou o GPIO 5 e 6, troque `SDA_PIN` e `SCL_PIN` no firmw
 2. **Grave o firmware** com a Arduino IDE: [docs/firmware.md](docs/firmware.md).
 3. **Instale o app:** baixe o `Goti.apk` na página de [Releases](https://github.com/tg332/Goti/releases) ou compile o projeto seguindo [docs/android.md](docs/android.md).
 4. **Primeiro uso no app:** libere o acesso às notificações para o Goti, aceite as permissões de Bluetooth e áudio e toque em *Procurar a ESP32 agora*. Quando o status mostrar *Conectado*, toque uma música.
-5. **IA local (opcional):** baixe o modelo `gemma3-1b-it-int4.litertlm` e selecione-o no app. Veja [docs/android.md](docs/android.md#ia-local).
+5. **IA local para perguntas (opcional):** baixe o modelo `gemma3-1b-it-int4.litertlm` e selecione-o no app. Veja [docs/android.md](docs/android.md#ia-local).
 
 Quem prefere usar o PC no lugar do celular encontra o passo a passo em [docs/pc-script.md](docs/pc-script.md).
 

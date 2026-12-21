@@ -22,7 +22,7 @@
   <text class="s" x="50" y="88">MediaService: musica, artista, progresso</text>
   <text class="s" x="50" y="110">EspectroAudio: 25 barras de onda</text>
   <text class="s" x="50" y="132">CerebroPet: rede neural pulsada (humor)</text>
-  <text class="s" x="50" y="154">IaLocal / Consciencia: Gemma on-device</text>
+  <text class="s" x="50" y="154">IaLocal: Gemma on-device (perguntas)</text>
   <text class="s" x="50" y="176">BleClient: fila de escrita e reconexao</text>
   <text class="s" x="50" y="204">100% local, sem internet</text>
 

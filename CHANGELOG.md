@@ -5,6 +5,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Alterado
+
+- App: a rede neural (`CerebroPet`) passa a ser a única responsável pelo humor dos olhos. Foram removidos o seletor de modos (rede neural, IA local e desligado) e a classe `Consciencia`.
+- App: o botão **Fazer carinho** virou **Dar um cookie**.
+- A IA local continua disponível, agora apenas para responder perguntas.
+
 ### Corrigido
 
 - Firmware: a `struct Expressao` foi movida para o topo do sketch, o que corrige o erro de compilação causado pelos protótipos automáticos da Arduino.

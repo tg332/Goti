@@ -45,7 +45,7 @@ class CerebroPet(semente: Long = 20260101L) {
         const val BRINCALHAO = 7
         const val N_INTER = 8
 
-        // Motores = emocoes dos olhos (0..9), mesma ordem da ESP32 e da classe Consciencia
+        // Motores = emocoes dos olhos (0..9), mesma ordem da ESP32 e do OlhosView
         const val N_MOTORES = 10
 
         val NOMES_EMOCOES = listOf(
